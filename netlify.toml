@@ -1,0 +1,4 @@
+# Pengaturan build Netlify (alternatif dari mengisi di dashboard).
+[build]
+  command = "npm run build"
+  publish = "dist"

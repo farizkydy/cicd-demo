@@ -1,0 +1,42 @@
+# Pipeline GitLab CI/CD untuk project Vite + React (Day 35).
+# Variabel yang harus diisi di Settings > CI/CD > Variables (aktifkan Mask variable):
+#   NETLIFY_AUTH_TOKEN dan NETLIFY_SITE_ID
+image: node:lts
+
+stages:
+  - test
+  - build
+  - deploy
+
+default:
+  # cache folder npm supaya paket tidak diunduh ulang di setiap pipeline
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+lint:
+  stage: test
+  script:
+    - npm run lint
+
+build:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+deploy_netlify:
+  stage: deploy
+  script:
+    - npx netlify-cli deploy --dir=dist --prod
+  rules:
+    # deploy hanya dari branch utama
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
