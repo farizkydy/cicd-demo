@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1f1f1f; }
+nav { display: flex; gap: 16px; padding: 16px 24px; background: #0293a6; }
+nav a { color: #fff; text-decoration: none; }
+nav a.active { font-weight: 700; text-decoration: underline; }
+main { padding: 24px; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #d6fd91; font-size: 14px; }
